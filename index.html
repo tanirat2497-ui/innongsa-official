@@ -188,7 +188,7 @@ body[data-theme=pixel] .aone .av{border-radius:0!important}
 .ht2{color:var(--pri);font-weight:700}.kw2{color:var(--ink)}
 .ro{margin-top:3px;font-size:13px;line-height:1.5;overflow-wrap:anywhere}.ro.ht2{color:var(--pri);font-weight:700}
 .pfc{flex-direction:column!important;align-items:center!important;gap:12px!important}.pfc>div:last-child{width:100%}
-.pfw{width:100%;max-width:180px;margin:0 auto}.pf{aspect-ratio:4/5;width:100%;border-radius:16px;overflow:hidden;background:#fff;border:2px solid var(--pri2)}.pf img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+.pfw{width:100%;max-width:420px;margin:0 auto}.pf{aspect-ratio:4/3;width:100%;border-radius:16px;overflow:hidden;background:#fff;border:2px solid var(--pri2)}.pf img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}.pf img.sm{object-fit:contain;object-position:center}
 .pfb{margin-top:6px!important;font-size:12px}
 </style>
   <script src="/_sdk/d44f5e0fd5063d99.data_sdk.js" type="text/javascript" integrity="sha512-fBLEtg2fmejJnKf5BFBq8nKjE18yD6tcctr7bkphZK8unNZ3BNffTqTcGrNqUJwV1/Pf15/8Taz2b1hZWOiH6A=="></script>
@@ -412,7 +412,7 @@ function wlist(){const w=wcur,list=works.filter(x=>x.w===w||x.w==='both');
  $('#wlT').textContent='ผลงานของ '+SOC[w].n;
  $('#wlB').innerHTML=list.length?list.map(x=>`<div class="ev"><div class="badge"><span>${esc(x.k)}</span><b style="font-size:18px">${esc(x.y||'–')}</b></div><div class="evb"><span class="lab ${x.w}">${ic(x.w)}${WHO[x.w]}</span><div class="t">${esc(x.t)}</div>${x.u?`<a class="go" style="text-decoration:none" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">ดูผลงาน ↗</a>`:''}</div><button class="x" data-delw="${x.id}" title="ลบ">✕</button></div>`).join(''):'<div class="empty">ยังไม่มีผลงาน กด "+ เพิ่มผลงาน" ได้เลย 🌸</div>'}
 const PF0={in:'_assets/MAHexirGOGc/1?w=800',ong:null};
-function pfImg(w){const u=localStorage.getItem('inl_pf_'+w)||PF0[w]||ICON[w];return `<img src="${u}" alt="${w==='in'?'INN':'ONGSA'}">`}
+function pfImg(w){const u=localStorage.getItem('inl_pf_'+w)||PF0[w]||ICON[w];return `<img class="${u===ICON[w]?'sm':''}" src="${u}" alt="${w==='in'?'INN':'ONGSA'}">`}
 function artists(){const one=(w,n,col,t)=>`<div class="panel aone"><div class="acard pfc"><div class="pfw"><div class="pf">${pfImg(w)}</div></div><div><b style="font-size:20px;color:${col}">${n}<br><span style="font-size:14px;font-weight:400;color:var(--mut);line-height:1.6">ข้อมูลส่วนตัว<br>${w==='in'?'ชื่อจริง : จักราสินธุ์ อัศวธนะชัย Jakkrasin Atsavatanachai<br>วันเกิด : 3 พฤศจิกายน 2540<br>การศึกษา : ศิลปศาสตร์ ม.ธรรมศาสตร์<br>สีที่ชอบ : ขาว ฟ้า น้ำเงิน<br>กีฬา : บาสเก็ตบอล<br>อาหาร : ชอบทานไข่ต้ม / ไม่ทานเนื้อวัว':'ชื่อจริง : ธีธัช คุ้มเมือง Theethuch Khummuang<br>วันเกิด : 3 มิถุนายน 2548<br>การศึกษา : นิเทศศาสตร์ จุฬาลงกรณ์ฯ<br>สีที่ชอบ : แดง<br>กีฬา : วอลเลย์บอล<br>อาหาร : มะม่วงทุกสายพันธุ์'}</span></b><div class="golist"><button class="go" data-wk="${w}">ดูผลงาน →</button><button class="go" data-fw="${w}">ดูช่องทางติดตาม →</button></div></div></div></div>`;
  return `<h2 style="margin:4px 0 12px">รู้จัก INN &amp; ONGSA</h2>`+`<div class="agrid">`+
  one('in','INN','#e8438a','ศิลปินสีชมพู กดกรอง "INN" เพื่อดูตารางงานของ INN เท่านั้น')+
