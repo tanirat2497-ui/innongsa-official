@@ -190,6 +190,7 @@ body[data-theme=pixel] .aone .av{border-radius:0!important}
 .pfc{flex-direction:column!important;align-items:center!important;gap:12px!important}.pfc>div:last-child{width:100%}
 .pfw{width:100%;max-width:420px;margin:0 auto}.pf{aspect-ratio:4/3;width:100%;border-radius:16px;overflow:hidden;background:#fff;border:2px solid var(--pri2)}.pf img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}.pf img.sm{object-fit:contain;object-position:center}
 .pfb{margin-top:6px!important;font-size:12px}
+.day.hasimg{justify-content:space-between;color:#3b1a4a}.day .dn{background:#ffffffe6;border-radius:99px;padding:0 8px;min-width:22px}.day.hasimg .pips{background:#ffffffe6;border-radius:99px;padding:1px 3px}.day.hasimg .cnt{background:#ffffffe6;border-radius:99px;padding:0 6px;color:#3b1a4a}
 </style>
   <script src="/_sdk/d44f5e0fd5063d99.data_sdk.js" type="text/javascript" integrity="sha512-fBLEtg2fmejJnKf5BFBq8nKjE18yD6tcctr7bkphZK8unNZ3BNffTqTcGrNqUJwV1/Pf15/8Taz2b1hZWOiH6A=="></script>
   <script src="/_sdk/e3ee00c4375314e0.editing_sdk.js" type="text/javascript" integrity="sha512-UJDsZZ0+MoRi3WyLB3Mcj9rlqWCdYC2gjMiJDEiTowitGGMLiD8gVj+auixrk9jos5wf0JLVZzj/LJYbybOY9w=="></script>
@@ -202,7 +203,7 @@ body[data-theme=pixel] .aone .av{border-radius:0!important}
    <div class="top">
     <button class="burger" id="burger" aria-label="เมนู">☰</button><span class="brand">INNONGSA LAND</span><button class="langbtn" data-lang aria-label="ภาษา / Language"><span class="lt">TH</span> / <span class="le">EN</span></button>
    </div>
-   <img class="banner" src="_assets/MAHe2Qggcxs/1?w=1600" srcset="_assets/MAHe2Qggcxs/1?w=800 800w,_assets/MAHe2Qggcxs/1?w=1600 1600w" sizes="(min-width:900px) 900px,100vw" alt="INN และ ONGSA - INNONGSA OFFICIAL">
+   <img class="banner" src="_assets/MAHep20b6Xk/1?w=1600" srcset="_assets/MAHep20b6Xk/1?w=800 800w,_assets/MAHep20b6Xk/1?w=1600 1600w" sizes="(min-width:900px) 900px,100vw" alt="INN และ ONGSA - INNONGSA OFFICIAL">
    <header class="hero hero2">
     <div>
      <span class="tag">💗 ปฏิทินงานของศิลปิน</span>
@@ -341,9 +342,16 @@ const shT=t=>{const[h,m]=t.split(':').map(Number);let x=((h*60+m+Math.round(offH
 const saveP=()=>localStorage.setItem('inl_p',JSON.stringify({view:S.view,filter:S.filter,tz:S.tz,tzName:S.tzName}));
 const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=new Date(2026,11,26);
-let events=JSON.parse(localStorage.getItem('inl_ev')||'null')||SEED.map((e,i)=>({id:'s'+i,date:e[0],title:e[1],who:e[2],time:e[3],place:e[4],tags:i===0?'#อิอิ':'',kw:i===0?'เห้ยสมาชิก':''}));
+const BUILTIN=SEED.map((e,i)=>({id:'s'+i,date:e[0],title:e[1],who:e[2],time:e[3],place:e[4],tags:i===0?'#อิอิ':'',kw:i===0?'เห้ยสมาชิก':''}));
+const jget=(k,d)=>{try{return JSON.parse(localStorage.getItem(k)||'null')||d}catch(_){return d}};
+let remote=[],events=[...BUILTIN],works=[];
+const IMGS=()=>jget('inl_img',{});
+function rebuild(){const hid=jget('inl_hide',[]),im=IMGS();
+ events=[...BUILTIN.filter(e=>!hid.includes(e.id)),...remote.filter(r=>r.kind!=='work').map(r=>({id:r.__backendId,date:r.event_date,title:r.title,who:r.artist,time:r.event_time,place:r.place,img:[r.img0,r.img1,r.img2].filter(Boolean).join('')||im[r.cid]||''}))];
+ works=remote.filter(r=>r.kind==='work').sort((a,b)=>(b.created_at||'').localeCompare(a.created_at||'')).map(r=>({id:r.__backendId,t:r.title,w:r.artist,k:r.work_kind,y:r.work_year,u:r.work_url}))}
+const needSdk=()=>{if(window.dataSdk&&window.__sdkOk)return true;alert('ยังเชื่อมต่อที่เก็บกลางไม่ได้ ลองรีเฟรชหน้าแล้วทำอีกครั้ง');return false};
+async function sdkDo(fn,quiet){try{const r=await fn();if(r&&r.isOk===false){if(!quiet)alert('บันทึกไม่สำเร็จ ลองอีกครั้ง');return false}return true}catch(_){if(!quiet)alert('บันทึกไม่สำเร็จ ลองอีกครั้ง');return false}}
 events.forEach(e=>{e.title=e.title.replace('อิน & องศา','INN & ONGSA').replace('อิน องศา','INN ONGSA').replace('องศา','ONGSA').replace('อิน','INN')});
-const save=()=>localStorage.setItem('inl_ev',JSON.stringify(events));
 S.theme=localStorage.getItem('inl_theme')||'light';if(S.theme==='pixel')S.theme='light';
 S.cur=new Date(today.getFullYear(),today.getMonth(),1);S.sel=key(today);
 
@@ -370,21 +378,21 @@ function copyTxt(t,btn){const done=()=>{const o=btn.dataset.o||btn.textContent;b
  const fb=()=>{const a=document.createElement('textarea');a.value=t;a.style.cssText='position:fixed;left:-999px;top:0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy')}catch(_){}a.remove();if(ok)done();else manual()};
  const manual=()=>{let b=btn.parentNode.querySelector('.cpbox');if(!b){b=document.createElement('textarea');b.className='cpbox';b.readOnly=true;btn.parentNode.appendChild(b)}b.value=t;b.rows=Math.min(7,t.split('\n').length+1);b.focus();b.select();btn.textContent=L==='en'?'Select all and copy ↓':'กดค้างเลือกข้อความด้านล่างแล้วคัดลอก ↓'};
  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,fb);else fb()}
-function card(e,del=true){const d=pd(e.date);
+function card(e,del=true,im=false){const d=pd(e.date);
  return `<div class="ev"><div class="badge"><span>${TH_D[d.getDay()]}</span><b>${d.getDate()}</b><span>${TH_M[d.getMonth()].slice(0,3)}.</span></div>
- <div class="evb"><span class="lab ${e.who}">${ic(e.who)}${WHO[e.who]}</span><div class="t">${esc(e.title)}</div>
+ <div class="evb">${im&&e.img?`<div style="aspect-ratio:4/5;width:100%;max-width:240px;border-radius:14px;margin:0 0 8px;background:var(--card) center/cover no-repeat url('${e.img}')" role="img" aria-label="${esc(e.title)}"></div>`:''}<span class="lab ${e.who}">${ic(e.who)}${WHO[e.who]}</span><div class="t">${esc(e.title)}</div>
  <div class="meta">🕒 ${esc(shT(e.time))} น.${e.place?' · 📍 '+esc(e.place):''}<br><b>แฮชแท็ก</b><br>${esc(e.tags||'–')}<br><b>คีย์เวิร์ด</b><br>${esc(e.kw||'–')}</div>
  <button class="cp" data-cp="${e.id}">📋 คัดลอกแฮชแท็ก/คีย์เวิร์ด</button></div>
  ${del?`<button class="x" title="ลบ" data-del="${e.id}">✕</button>`:''}</div>`}
 function side(){const ev=byDay(S.sel),d=pd(S.sel);
  return `<div class="panel"><h3 style="margin:0 0 10px">${d.getDate()} ${TH_M[d.getMonth()]} ${d.getFullYear()+YO()}</h3>
- ${ev.map(e=>card(e)).join('')||'<div class="empty">ไม่มีงานในวันนี้ 🌸</div>'}
+ ${ev.map(e=>card(e,true,true)).join('')||'<div class="empty">ไม่มีงานในวันนี้ 🌸</div>'}
  <button class="btn ghost" style="width:100%" id="addDay">+ เพิ่มงานวันนี้</button></div>`}
 function month(){const y=S.cur.getFullYear(),m=S.cur.getMonth(),first=new Date(y,m,1).getDay(),n=new Date(y,m+1,0).getDate();
  let c='';for(let i=0;i<42;i++){const d=new Date(y,m,1-first+i),k=key(d),ev=byDay(k);
   if(d.getMonth()!==m){c+='<div class="day blank" aria-hidden="true" style="visibility:hidden"></div>';continue}
-  const pips=ev.slice(0,2).map(e=>ic(e.who)).join('');
-  c+=`<button class="day ${d.getMonth()!==m?'out':''} ${k===key(today)?'today':''} ${k===S.sel?'sel':''}" data-day="${k}">${d.getDate()}<span class="pips">${pips}</span>${ev.length>2?`<span class="cnt">+${ev.length-2}</span>`:''}</button>`;}
+  const pips=ev.slice(0,2).map(e=>ic(e.who)).join(''),im=(ev.find(e=>e.img)||{}).img;
+  c+=`<button class="day ${im?'hasimg':''} ${d.getMonth()!==m?'out':''} ${k===key(today)?'today':''} ${k===S.sel?'sel':''}" data-day="${k}"${im?` style="background:#fff center/cover no-repeat url('${im}')"`:''}>${im?`<span class="dn">${d.getDate()}</span>`:d.getDate()}<span class="pips">${pips}</span>${ev.length>2?`<span class="cnt">+${ev.length-2}</span>`:''}</button>`;}
  return `<div class="grid2"><div class="panel"><div class="mh"><h2>${TH_M[m]} ${y+YO()}</h2><button class="nav" data-nav="-1">‹</button><button class="nav" data-nav="1">›</button></div>
  <div class="dow">${TH_D.map(x=>`<div>${x}</div>`).join('')}</div><div class="days">${c}</div></div></div>`}
 function week(){const s=pd(S.sel);s.setDate(s.getDate()-s.getDay());let c='';
@@ -393,7 +401,7 @@ function week(){const s=pd(S.sel);s.setDate(s.getDate()-s.getDay());let c='';
  const e=new Date(s);e.setDate(s.getDate()+6);
  return `<div class="panel"><div class="mh"><h2>${s.getDate()} ${TH_M[s.getMonth()].slice(0,3)}. – ${e.getDate()} ${TH_M[e.getMonth()].slice(0,3)}. ${e.getFullYear()+YO()}</h2><button class="nav" data-wk="-7">‹</button><button class="nav" data-wk="7">›</button></div><div class="week">${c}</div></div>`}
 function listV(){const y=S.cur.getFullYear(),m=S.cur.getMonth(),p=a=>String(a).padStart(2,'0'),pre=y+'-'+p(m+1)+'-',up=list().filter(e=>e.date.startsWith(pre));
- return `<div class="panel"><div class="mh"><h2>งานเดือน${TH_M[m]} ${y+YO()}</h2><button class="nav" data-nav="-1">‹</button><button class="nav" data-nav="1">›</button></div>${up.map(e=>card(e)).join('')||'<div class="empty">เดือนนี้ยังไม่มีงาน 🌸</div>'}</div>`}
+ return `<div class="panel"><div class="mh"><h2>งานเดือน${TH_M[m]} ${y+YO()}</h2><button class="nav" data-nav="-1">‹</button><button class="nav" data-nav="1">›</button></div>${up.map(e=>card(e,true,true)).join('')||'<div class="empty">เดือนนี้ยังไม่มีงาน 🌸</div>'}</div>`}
 const MENU=[['artists','💗','รู้จัก INN & ONGSA'],['cal','📅','ปฏิทินงาน'],['list','📋','งานรายเดือน']];
 const SOC={
  in:{n:'INN',full:'Jakkrasin Atsavatanachai',l:[['Instagram','innjkrsn','https://www.instagram.com/innjkrsn'],['TikTok','@innjkrsn','https://www.tiktok.com/@innjkrsn'],['X (Twitter)','@innjakkrasin','https://x.com/innjakkrasin?s=20'],['YouTube','@innjkrsn','https://www.youtube.com/@innjkrsn']]},
@@ -402,8 +410,6 @@ const SOC={
 function followPop(w){const o=SOC[w];$('#fT').textContent='ติดตาม '+o.n;
  $('#fB').innerHTML=`<div class="meta" style="margin-bottom:10px">${o.full}</div>`+o.l.map(x=>`<a class="lk" href="${x[2]}" target="_blank" rel="noopener noreferrer"><b>${x[0]}</b><span>${x[1]}</span><i>↗</i></a>`).join('');
  $('#mFollow').classList.add('open')}
-let works=JSON.parse(localStorage.getItem('inl_works')||'[]');
-const saveW=()=>localStorage.setItem('inl_works',JSON.stringify(works));
 function worksH(){return `<div class="mh" style="margin:4px 0 10px"><h2 style="font-size:20px">ผลงาน</h2><button class="btn" data-addw>+ เพิ่มผลงาน</button></div>`+
  (works.length?`<div class="wk">`+works.map(w=>`<div class="wcard"><div class="wtop ${w.w}"><span>${esc(w.k)}</span><b>${esc(w.y||'')}</b></div><div class="wb"><div class="wt">${esc(w.t)}</div><span class="lab ${w.w}">${ic(w.w)}${WHO[w.w]}</span><div class="wa">${w.u?`<a href="${esc(w.u)}" target="_blank" rel="noopener noreferrer">ดูผลงาน ↗</a>`:'<span></span>'}<button class="x" data-delw="${w.id}" title="ลบ">✕</button></div></div></div>`).join('')+`</div>`
  :`<div class="panel empty">ยังไม่มีผลงาน กด "+ เพิ่มผลงาน" เพื่อใส่ซีรีส์ รายการ หรือ MV ได้เลย 🌸</div>`)+``}
@@ -411,7 +417,7 @@ let wcur='in';
 function wlist(){const w=wcur,list=works.filter(x=>x.w===w||x.w==='both');
  $('#wlT').textContent='ผลงานของ '+SOC[w].n;
  $('#wlB').innerHTML=list.length?list.map(x=>`<div class="ev"><div class="badge"><span>${esc(x.k)}</span><b style="font-size:18px">${esc(x.y||'–')}</b></div><div class="evb"><span class="lab ${x.w}">${ic(x.w)}${WHO[x.w]}</span><div class="t">${esc(x.t)}</div>${x.u?`<a class="go" style="text-decoration:none" href="${esc(x.u)}" target="_blank" rel="noopener noreferrer">ดูผลงาน ↗</a>`:''}</div><button class="x" data-delw="${x.id}" title="ลบ">✕</button></div>`).join(''):'<div class="empty">ยังไม่มีผลงาน กด "+ เพิ่มผลงาน" ได้เลย 🌸</div>'}
-const PF0={in:'_assets/MAHexirGOGc/1?w=800',ong:null};
+const PF0={in:'_assets/MAHerEn_pgU/1?w=800',ong:'_assets/MAHeq4WkSjg/1?w=800'};
 function pfImg(w){const u=localStorage.getItem('inl_pf_'+w)||PF0[w]||ICON[w];return `<img class="${u===ICON[w]?'sm':''}" src="${u}" alt="${w==='in'?'INN':'ONGSA'}">`}
 function artists(){const one=(w,n,col,t)=>`<div class="panel aone"><div class="acard pfc"><div class="pfw"><div class="pf">${pfImg(w)}</div></div><div><b style="font-size:20px;color:${col}">${n}<br><span style="font-size:14px;font-weight:400;color:var(--mut);line-height:1.6">ข้อมูลส่วนตัว<br>${w==='in'?'ชื่อจริง : จักราสินธุ์ อัศวธนะชัย Jakkrasin Atsavatanachai<br>วันเกิด : 3 พฤศจิกายน 2540<br>การศึกษา : ศิลปศาสตร์ ม.ธรรมศาสตร์<br>สีที่ชอบ : ขาว ฟ้า น้ำเงิน<br>กีฬา : บาสเก็ตบอล<br>อาหาร : ชอบทานไข่ต้ม / ไม่ทานเนื้อวัว':'ชื่อจริง : ธีธัช คุ้มเมือง Theethuch Khummuang<br>วันเกิด : 3 มิถุนายน 2548<br>การศึกษา : นิเทศศาสตร์ จุฬาลงกรณ์ฯ<br>สีที่ชอบ : แดง<br>กีฬา : วอลเลย์บอล<br>อาหาร : มะม่วงทุกสายพันธุ์'}</span></b><div class="golist"><button class="go" data-wk="${w}">ดูผลงาน →</button><button class="go" data-fw="${w}">ดูช่องทางติดตาม →</button></div></div></div></div>`;
  return `<h2 style="margin:4px 0 12px">รู้จัก INN &amp; ONGSA</h2>`+`<div class="agrid">`+
@@ -444,10 +450,10 @@ function render(){dayPop();$('#side').innerHTML=sideH();$('#wrap').classList.tog
 document.addEventListener('change',async e=>{const w=e.target.dataset&&e.target.dataset.pfin;if(!w||!e.target.files[0])return;const u=await cropImg(e.target.files[0]);if(!u)return;try{localStorage.setItem('inl_pf_'+w,u)}catch(_){alert('รูปใหญ่เกินที่เบราว์เซอร์จะเก็บได้');return}render()});
 document.addEventListener('submit',e=>{if(e.target.id!=='fPin')return;e.preventDefault();if($('#pinIn').value==='9705'){$('#mPin').classList.remove('open');$('#fAdd').date.value=S.sel;$('#mAdd').classList.add('open')}else{$('#pinErr').textContent='รหัสไม่ถูกต้อง';$('#pinIn').value=''}});
 document.addEventListener('click',e=>{if(e.target.id==='scrim'){S.menu=false;render();return}if(e.target.classList.contains('modalbg')){e.target.classList.remove('open');return}const t=e.target.closest('button,.wev');if(!t)return;const D=t.dataset;if(D.lang!==undefined){setLang();return}
- if(false){const ev=events.find(x=>x.id===D.esave);if(ev){const q=a=>document.querySelector('['+a+'="'+D.esave+'"]');ev.tags=q('data-et').value.trim();ev.kw=q('data-ek').value.trim();save()}S.edit=null}else if(D.cp){const ev=events.find(x=>x.id===D.cp);{const m=t.closest('.evb').querySelector('.meta'),L2=m.innerText.split('\n').map(x=>x.trim()),g=i=>(L2[i]&&L2[i]!=='–')?L2[i]:'';copyTxt([g(2),g(4)].filter(Boolean).join('\n'),t)}return}else if(D.pf){t.parentNode.querySelector('input[type=file]').click();return}else if(D.fw){followPop(D.fw);return}else if(D.wk){wcur=D.wk;wlist();$('#mWList').classList.add('open');return}else if(D.addw!==undefined){$('#fWork').w.value=wcur;$('#mWork').classList.add('open');return}else if(D.delw){works=works.filter(x=>x.id!==D.delw);saveW();wlist();return}else if(t.id==='burger'){S.menu=true}else if(D.pg){S.menu=false;if(D.pg==='set')$('#mSet').classList.add('open');else if(D.pg==='artists')S.page='artists';else{S.page='cal';S.view=D.pg==='cal'?'month':D.pg}}else if(D.tz){S.tz=D.tz}else if(D.f){S.filter=D.f}else if(D.v){S.view=D.v;S.page='cal'}else if(D.day){S.sel=D.day;$('#mDay').classList.add('open');const d=pd(D.day);S.cur=new Date(d.getFullYear(),d.getMonth(),1)}
+ if(false){const ev=events.find(x=>x.id===D.esave);if(ev){const q=a=>document.querySelector('['+a+'="'+D.esave+'"]');ev.tags=q('data-et').value.trim();ev.kw=q('data-ek').value.trim()}S.edit=null}else if(D.cp){const ev=events.find(x=>x.id===D.cp);{const m=t.closest('.evb').querySelector('.meta'),L2=m.innerText.split('\n').map(x=>x.trim()),g=i=>(L2[i]&&L2[i]!=='–')?L2[i]:'';copyTxt([g(2),g(4)].filter(Boolean).join('\n'),t)}return}else if(D.pf){t.parentNode.querySelector('input[type=file]').click();return}else if(D.fw){followPop(D.fw);return}else if(D.wk){wcur=D.wk;wlist();$('#mWList').classList.add('open');return}else if(D.addw!==undefined){$('#fWork').w.value=wcur;$('#mWork').classList.add('open');return}else if(D.delw){delWk(D.delw);return}else if(t.id==='burger'){S.menu=true}else if(D.pg){S.menu=false;if(D.pg==='set')$('#mSet').classList.add('open');else if(D.pg==='artists')S.page='artists';else{S.page='cal';S.view=D.pg==='cal'?'month':D.pg}}else if(D.tz){S.tz=D.tz}else if(D.f){S.filter=D.f}else if(D.v){S.view=D.v;S.page='cal'}else if(D.day){S.sel=D.day;$('#mDay').classList.add('open');const d=pd(D.day);S.cur=new Date(d.getFullYear(),d.getMonth(),1)}
  else if(D.nav){S.cur=new Date(S.cur.getFullYear(),S.cur.getMonth()+ +D.nav,1)}
  else if(D.wk){const d=pd(S.sel);d.setDate(d.getDate()+ +D.wk);S.sel=key(d)}
- else if(D.del){events=events.filter(x=>x.id!==D.del);save()}
+ else if(D.del){delEv(D.del);return}
  else if(D.th){S.theme=D.th;localStorage.setItem('inl_theme',D.th)}
  else if(t.id==='todayBtn'){S.sel=key(today);S.cur=new Date(today.getFullYear(),today.getMonth(),1)}
  else if(t.id==='setBtn'){$('#mSet').classList.add('open')}
@@ -458,16 +464,21 @@ $('#tzQ').addEventListener('input',tzFill);$('#tzList').addEventListener('click'
 
 function cropImg(file){return new Promise(res=>{if(!file)return res('');const r=new FileReader();r.onerror=()=>res('');r.onload=()=>{const im=new Image();im.onerror=()=>res('');im.onload=()=>{const W=720,H=900,c=document.createElement('canvas');c.width=W;c.height=H;const k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;c.getContext('2d').drawImage(im,(W-w)/2,(H-h)/2,w,h);res(c.toDataURL('image/jpeg',.82))};im.src=r.result};r.readAsDataURL(file)})}
 $('#fAdd').img.addEventListener('change',async e=>{const u=await cropImg(e.target.files[0]),pv=$('#imgPrev');pv.style.display=u?'block':'none';pv.style.backgroundImage=u?`url('${u}')`:''});
-$('#fAdd').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;
- const img=await cropImg(f.img.files[0]);
- const ne={id:'u'+Date.now(),title:f.title.value,who:f.who.value,date:f.date.value,time:f.time.value||'00:00',place:f.place.value};if(img)ne.img=img;
- events.push(ne);
- try{if(window.dataSdk&&window.__sdkOk)window.dataSdk.create({title:ne.title,artist:ne.who,event_date:ne.date,event_time:ne.time,place:ne.place,created_at:new Date().toISOString()})}catch(_){}
- try{save()}catch(_){if(img){delete ne.img;try{save()}catch(__){}alert('รูปใหญ่เกินที่เบราว์เซอร์จะเก็บได้ บันทึกงานให้แล้วแต่ไม่มีรูป')}}
- S.sel=f.date.value;const d=pd(S.sel);S.cur=new Date(d.getFullYear(),d.getMonth(),1);f.reset();$('#imgPrev').style.display='none';$('#mAdd').classList.remove('open');render()});
-$('#fWork').addEventListener('submit',e=>{e.preventDefault();const f=e.target;works.unshift({id:'w'+Date.now(),t:f.t.value,w:f.w.value,k:f.k.value,y:f.y.value,u:f.u.value});saveW();f.reset();$('#mWork').classList.remove('open');wlist();render()});
+$('#fAdd').addEventListener('submit',async e=>{e.preventDefault();if(!needSdk())return;const f=e.target,btn=f.querySelector('button:not([type=button])');btn.disabled=true;
+ const pk=await packImg(f.img.files[0]),cid='c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),hasImg=!!pk[0];
+ const base={kind:'event',cid,title:f.title.value,artist:f.who.value,event_date:f.date.value,event_time:f.time.value||'00:00',place:f.place.value,created_at:new Date().toISOString()};
+ let ok=await sdkDo(()=>window.dataSdk.create(hasImg?{...base,img0:pk[0],img1:pk[1],img2:pk[2]}:base),hasImg);
+ if(!ok&&hasImg){await new Promise(r=>setTimeout(r,700));ok=await sdkDo(()=>window.dataSdk.create(base));if(ok)alert('บันทึกงานแล้ว แต่ใส่รูปไม่สำเร็จ ลองใช้รูปที่เล็กลง')}
+ btn.disabled=false;if(!ok)return;
+ S.sel=f.date.value;const d=pd(S.sel);S.cur=new Date(d.getFullYear(),d.getMonth(),1);f.reset();$('#imgPrev').style.display='none';$('#mAdd').classList.remove('open');rebuild();render()});
+$('#fWork').addEventListener('submit',async e=>{e.preventDefault();if(!needSdk())return;const f=e.target,btn=f.querySelector('button:not([type=button])');btn.disabled=true;
+ const ok=await sdkDo(()=>window.dataSdk.create({kind:'work',title:f.t.value,artist:f.w.value,work_kind:f.k.value,work_year:f.y.value,work_url:f.u.value,created_at:new Date().toISOString()}));btn.disabled=false;if(!ok)return;f.reset();$('#mWork').classList.remove('open')});
+function packImg(file){return new Promise(res=>{if(!file)return res(['','','']);const rd=new FileReader();rd.onerror=()=>res(['','','']);rd.onload=()=>{const im=new Image();im.onerror=()=>res(['','','']);im.onload=()=>{for(const [W,H] of [[360,450],[280,350],[200,250]])for(const q of [.62,.5,.4,.3]){const c=document.createElement('canvas');c.width=W;c.height=H;const k=Math.max(W/im.width,H/im.height),w=im.width*k,h=im.height*k;c.getContext('2d').drawImage(im,(W-w)/2,(H-h)/2,w,h);const u=c.toDataURL('image/jpeg',q);if(u.length<=27000)return res([u.slice(0,9000),u.slice(9000,18000),u.slice(18000,27000)])}res(['','',''])};im.src=rd.result};rd.readAsDataURL(file)})}
+async function delEv(id){if(/^s\d+$/.test(id)){const h=jget('inl_hide',[]);h.push(id);localStorage.setItem('inl_hide',JSON.stringify(h));rebuild();render();return}
+ const r=remote.find(x=>x.__backendId===id);if(!r||!needSdk())return;await sdkDo(()=>window.dataSdk.delete(r))}
+async function delWk(id){const r=remote.find(x=>x.__backendId===id);if(!r||!needSdk())return;await sdkDo(()=>window.dataSdk.delete(r))}
 render();applyLang();
-try{if(window.dataSdk)window.dataSdk.init({onDataChanged(){}}).then(r=>{window.__sdkOk=r&&r.isOk}).catch(()=>{})}catch(_){}
+try{if(window.dataSdk)window.dataSdk.init({onDataChanged(d){remote=d||[];rebuild();render();if($('#mWList').classList.contains('open'))wlist()}}).then(r=>{window.__sdkOk=r&&r.isOk}).catch(()=>{})}catch(_){}
 </script>
  </body>
 </html>
