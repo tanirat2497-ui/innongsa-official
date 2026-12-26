@@ -3,132 +3,255 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>INNONGSA OFFICIAL</title>
+<title>INNONGSA LAND</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
 
 <style>
 * {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 body {
-    font-family: 'Kanit', sans-serif;
-    background: #fff6f8;
-    color: #784c5d;
+  font-family: 'Kanit', sans-serif;
+  background: #f5f8ff;
+  color: #40516b;
+  transition: .3s;
+}
+
+body.dark {
+  background: #20283b;
+  color: #f5f5ff;
+}
+
+body.retro {
+  background: #dff3ff;
+  color: #285c8a;
+  font-family: monospace;
 }
 
 header {
-    text-align: center;
-    padding: 65px 20px;
-    background: linear-gradient(135deg, #f5b9ca, #fce1e8, #eaa4bc);
-}
-
-.flower {
-    font-size: 45px;
-    margin-bottom: 15px;
+  text-align: center;
+  padding: 55px 20px;
+  background: linear-gradient(135deg,#f7b6d2,#c9dcff,#fff0ce);
 }
 
 header h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 34px;
-    letter-spacing: 3px;
-    color: #984d69;
+  font-family: 'Playfair Display',serif;
+  font-size: 42px;
+  color: #647da9;
+  letter-spacing: 3px;
 }
 
 header p {
-    margin-top: 12px;
-    letter-spacing: 2px;
+  margin-top: 10px;
+  color: #7185a8;
+  letter-spacing: 2px;
 }
 
-nav {
-    background: #fffafa;
-    text-align: center;
-    padding: 18px 5px;
-    border-bottom: 1px solid #f4d5df;
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 20px;
 }
 
-nav a {
-    color: #a45e78;
-    text-decoration: none;
-    margin: 0 10px;
-    font-size: 14px;
+.panel {
+  background: white;
+  padding: 22px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 5px 20px #b9cce522;
 }
 
-.hero {
-    text-align: center;
-    padding: 80px 20px;
-    background: linear-gradient(#fff0f4, #fce0e8);
+.dark .panel {
+  background: #303b52;
 }
 
-.hero h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 32px;
-    color: #b15d7c;
-    margin-bottom: 20px;
+.retro .panel {
+  background: #fff;
+  border: 2px solid #75b8e9;
+  border-radius: 5px;
 }
 
-.hero p {
-    line-height: 2;
-    font-weight: 300;
+h2 {
+  margin-bottom: 15px;
+  font-size: 21px;
 }
 
-.button {
-    display: inline-block;
-    margin-top: 25px;
-    padding: 12px 30px;
-    border-radius: 30px;
-    background: #d987a5;
-    color: white;
-    text-decoration: none;
+button, select, input {
+  font-family: inherit;
+  padding: 10px 15px;
+  border: 1px solid #dce4f0;
+  border-radius: 12px;
+  background: white;
+  color: #526989;
+  margin: 4px;
 }
 
-section {
-    padding: 60px 20px;
-    text-align: center;
+button {
+  cursor: pointer;
+  transition: .2s;
 }
 
-section h2 {
-    font-family: 'Playfair Display', serif;
-    color: #b15d7c;
-    font-size: 29px;
-    margin-bottom: 25px;
+button:hover {
+  transform: translateY(-2px);
 }
 
-.card {
-    background: white;
-    max-width: 550px;
-    margin: 15px auto;
-    padding: 35px 25px;
-    border-radius: 20px;
-    border: 1px solid #f4d5df;
-    box-shadow: 0 5px 20px rgba(195,116,146,0.10);
+.active, .primary {
+  background: #648fc9;
+  color: white;
+  border: none;
 }
 
-.card h3 {
-    color: #bd718e;
-    margin-bottom: 15px;
+.members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
-.card p {
-    line-height: 1.9;
-    font-weight: 300;
+.member {
+  border-radius: 30px;
 }
 
-.flower-decoration {
-    color: #d987a5;
-    font-size: 30px;
-    margin: 15px;
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7,1fr);
+  gap: 7px;
+}
+
+.day-name {
+  text-align: center;
+  padding: 10px 0;
+  font-weight: 500;
+  color: #8197b8;
+}
+
+.day {
+  min-height: 105px;
+  padding: 8px;
+  background: #f8faff;
+  border-radius: 12px;
+  border: 1px solid #edf1f8;
+  cursor: pointer;
+}
+
+.dark .day {
+  background: #39465f;
+  border-color: #4c5870;
+}
+
+.day.today {
+  border: 2px solid #85a9dc;
+}
+
+.event {
+  font-size: 11px;
+  padding: 4px;
+  margin-top: 5px;
+  border-radius: 6px;
+  background: #e8d9f7;
+  color: #72548e;
+  overflow-wrap: anywhere;
+}
+
+.event.blue {
+  background: #d8eaff;
+  color: #426b9c;
+}
+
+.event.pink {
+  background: #ffe0eb;
+  color: #a65d7c;
+}
+
+.event.yellow {
+  background: #fff1c9;
+  color: #967331;
+}
+
+.list-item {
+  padding: 15px;
+  border-radius: 14px;
+  background: #f7f9ff;
+  margin: 10px 0;
+  border-left: 4px solid #a8bfe5;
+}
+
+.dark .list-item {
+  background: #39465f;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #17243b88;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+  z-index: 10;
+}
+
+.modal-content {
+  background: white;
+  color: #526989;
+  width: 100%;
+  max-width: 550px;
+  padding: 25px;
+  border-radius: 22px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-content input,
+.modal-content select {
+  width: 100%;
+  margin: 7px 0 14px;
+}
+
+.hidden {
+  display: none !important;
 }
 
 footer {
-    text-align: center;
-    background: #e9a9bd;
-    color: white;
-    padding: 35px 15px;
-    line-height: 2;
+  text-align: center;
+  padding: 30px;
+  color: #9aaac0;
+}
+
+@media(max-width:600px) {
+  header h1 {
+    font-size: 30px;
+  }
+
+  .container {
+    padding: 10px;
+  }
+
+  .day {
+    min-height: 75px;
+    padding: 4px;
+    font-size: 12px;
+  }
+
+  .event {
+    font-size: 9px;
+  }
+
+  button {
+    padding: 8px 10px;
+  }
 }
 </style>
 </head>
@@ -136,59 +259,246 @@ footer {
 <body>
 
 <header>
-    <div class="flower">🌸</div>
-    <h1>INNONGSA OFFICIAL</h1>
-    <p>THE FLOWER OF OUR HEART</p>
+  <div style="font-size:35px">🌸</div>
+  <h1>INNONGSA LAND</h1>
+  <p>OUR LITTLE WORLD OF MEMORIES</p>
 </header>
 
-<nav>
-    <a href="#home">HOME</a>
-    <a href="#about">ABOUT</a>
-    <a href="#news">NEWS</a>
-    <a href="#gallery">GALLERY</a>
-</nav>
+<div class="container">
 
-<div class="hero" id="home">
-    <div class="flower-decoration">✿ ❀ ✿</div>
-    <h2>Welcome to INNONGSA</h2>
-    <p>
-        ยินดีต้อนรับเข้าสู่พื้นที่แห่งความรัก<br>
-        ความทรงจำ และเรื่องราวดี ๆ ของอินองศา
-    </p>
-    <a href="#about" class="button">DISCOVER MORE</a>
-    <div class="flower-decoration">✿ ❀ ✿</div>
+<section class="panel" id="settings">
+  <h2>🌷 ตั้งค่าปฏิทิน</h2>
+
+  <p>ธีมเว็บไซต์</p>
+  <button onclick="setTheme('light')">☀️ สว่าง</button>
+  <button onclick="setTheme('dark')">🌙 มืด</button>
+  <button onclick="setTheme('retro')">🟦 Pixel Retro</button>
+
+  <br><br>
+
+  <p>มุมมองปฏิทิน</p>
+  <button onclick="setView('month')">📅 เดือน</button>
+  <button onclick="setView('week')">🗓️ สัปดาห์</button>
+  <button onclick="setView('list')">☷ รายการ</button>
+
+  <br><br>
+
+  <p>ดูตารางงานของใคร</p>
+  <div class="members">
+    <button class="member active" onclick="filterMember('all',this)">✓ ทั้งหมด</button>
+    <button class="member" onclick="filterMember('innongsa',this)">🌸 INNONGSA</button>
+    <button class="member" onclick="filterMember('member1',this)">💗 สมาชิก 1</button>
+    <button class="member" onclick="filterMember('member2',this)">💙 สมาชิก 2</button>
+  </div>
+
+  <br>
+  <button class="primary" onclick="finishSetup()">บันทึกและเริ่มใช้งาน</button>
+</section>
+
+<section class="panel">
+  <div class="toolbar">
+    <h2>📅 ปฏิทินกิจกรรม</h2>
+    <button class="primary" onclick="openModal()">＋ เพิ่มกิจกรรม</button>
+  </div>
+
+  <div class="toolbar">
+    <div>
+      <button onclick="changeMonth(-1)">❮</button>
+      <button onclick="changeMonth(1)">❯</button>
+      <button onclick="goToday()">วันนี้</button>
+    </div>
+    <h2 id="monthTitle"></h2>
+  </div>
+
+  <div id="calendarArea"></div>
+</section>
+
 </div>
 
-<section id="about">
-    <h2>ABOUT US</h2>
-    <div class="card">
-        <div class="flower-decoration">🌸</div>
-        <h3>INNONGSA OFFICIAL</h3>
-        <p>
-            พื้นที่สำหรับรวบรวมเรื่องราว
-            ข่าวสาร และความประทับใจ
-            ของอินองศา
-        </p>
-    </div>
-</section>
-
-<section id="news">
-    <h2>LATEST NEWS</h2>
-    <div class="card">
-        <h3>COMING SOON</h3>
-        <p>ติดตามข่าวสารและกิจกรรมต่าง ๆ ได้ที่นี่</p>
-    </div>
-</section>
-
-<section id="gallery">
-    <h2>GALLERY</h2>
-    <div class="card">
-        <div class="flower-decoration">❀ 🌸 ❀</div>
-        <p>Our Beautiful Memories</p>
-        <p>ภาพความทรงจำจะมาเร็ว ๆ นี้</p>
-    </div>
-</section>
-
 <footer>
-    <p>🌸 INNONGSA OFFICIAL 🌸</p>
-    <p>Made with love ♡</p>
+  🌸 INNONGSA LAND · THE FLOWER OF OUR HEART 🌸
+</footer>
+
+<div class="modal" id="eventModal">
+  <div class="modal-content">
+    <h2>🌷 เพิ่มกิจกรรม</h2>
+
+    <label>ชื่อกิจกรรม</label>
+    <input id="eventName" placeholder="ชื่อกิจกรรม">
+
+    <label>วันที่</label>
+    <input type="date" id="eventDate">
+
+    <label>เวลา</label>
+    <input type="time" id="eventTime">
+
+    <label>สถานที่</label>
+    <input id="eventPlace" placeholder="สถานที่จัดกิจกรรม">
+
+    <label>สมาชิก</label>
+    <select id="eventMember">
+      <option value="innongsa">INNONGSA</option>
+      <option value="member1">สมาชิก 1</option>
+      <option value="member2">สมาชิก 2</option>
+    </select>
+
+    <br>
+    <button class="primary" onclick="saveEvent()">บันทึกกิจกรรม</button>
+    <button onclick="closeModal()">ยกเลิก</button>
+  </div>
+</div>
+
+<script>
+
+let currentDate = new Date();
+let view = localStorage.getItem('view') || 'month';
+let theme = localStorage.getItem('theme') || 'light';
+let selectedMember = 'all';
+let editingId = null;
+
+let events = JSON.parse(localStorage.getItem('events') || '[]');
+
+document.body.className = theme;
+
+function setTheme(t) {
+  theme = t;
+  document.body.className = t;
+  localStorage.setItem('theme',t);
+}
+
+function setView(v) {
+  view = v;
+  localStorage.setItem('view',v);
+  renderCalendar();
+}
+
+function finishSetup() {
+  localStorage.setItem('setupDone','yes');
+  document.getElementById('settings').classList.add('hidden');
+  renderCalendar();
+}
+
+if(localStorage.getItem('setupDone') === 'yes') {
+  document.getElementById('settings').classList.add('hidden');
+}
+
+function filterMember(m,btn) {
+  selectedMember = m;
+
+  document.querySelectorAll('.member').forEach(b=>{
+    b.classList.remove('active');
+  });
+
+  btn.classList.add('active');
+  renderCalendar();
+}
+
+function changeMonth(n) {
+  currentDate.setMonth(currentDate.getMonth()+n);
+  renderCalendar();
+}
+
+function goToday() {
+  currentDate = new Date();
+  renderCalendar();
+}
+
+function openModal(id=null) {
+  editingId = id;
+  const modal = document.getElementById('eventModal');
+  modal.style.display = 'flex';
+
+  if(id) {
+    const e = events.find(x=>x.id===id);
+    document.getElementById('eventName').value=e.name;
+    document.getElementById('eventDate').value=e.date;
+    document.getElementById('eventTime').value=e.time;
+    document.getElementById('eventPlace').value=e.place;
+    document.getElementById('eventMember').value=e.member;
+  } else {
+    document.getElementById('eventName').value='';
+    document.getElementById('eventDate').value=currentDate.toISOString().slice(0,10);
+    document.getElementById('eventTime').value='12:00';
+    document.getElementById('eventPlace').value='';
+  }
+}
+
+function closeModal() {
+  document.getElementById('eventModal').style.display='none';
+}
+
+function saveEvent() {
+  const name=document.getElementById('eventName').value.trim();
+  const date=document.getElementById('eventDate').value;
+
+  if(!name || !date) {
+    alert('กรุณากรอกชื่อกิจกรรมและวันที่');
+    return;
+  }
+
+  const data={
+    id:editingId || Date.now(),
+    name,
+    date,
+    time:document.getElementById('eventTime').value,
+    place:document.getElementById('eventPlace').value,
+    member:document.getElementById('eventMember').value
+  };
+
+  if(editingId) {
+    events=events.map(e=>e.id===editingId?data:e);
+  } else {
+    events.push(data);
+  }
+
+  localStorage.setItem('events',JSON.stringify(events));
+  closeModal();
+  renderCalendar();
+}
+
+function deleteEvent(id) {
+  if(confirm('ต้องการลบกิจกรรมนี้หรือไม่?')) {
+    events=events.filter(e=>e.id!==id);
+    localStorage.setItem('events',JSON.stringify(events));
+    renderCalendar();
+  }
+}
+
+function renderCalendar() {
+  const y=currentDate.getFullYear();
+  const m=currentDate.getMonth();
+
+  document.getElementById('monthTitle').textContent=
+    currentDate.toLocaleDateString('th-TH',{month:'long',year:'numeric'});
+
+  let filtered=events.filter(e=>
+    selectedMember==='all'||e.member===selectedMember
+  );
+
+  if(view==='list') {
+    document.getElementById('calendarArea').innerHTML=
+      filtered.sort((a,b)=>a.date.localeCompare(b.date))
+      .map(e=>`
+        <div class="list-item">
+          <b>${e.name}</b>
+          <p>📅 ${e.date} · 🕒 ${e.time}</p>
+          <p>📍 ${e.place}</p>
+          <button onclick="openModal(${e.id})">แก้ไข</button>
+          <button onclick="deleteEvent(${e.id})">ลบ</button>
+        </div>
+      `).join('') || 'ยังไม่มีกิจกรรม';
+    return;
+  }
+
+  const first=new Date(y,m,1);
+  const start=new Date(y,m,1-first.getDay());
+  const today=new Date();
+
+  let html='<div class="calendar">';
+
+  ['อา','จ','อ','พ','พฤ','ศ','ส'].forEach(d=>{
+    html+=`<div class="day-name">${d}</div>`;
+  });
+
+  for(let i=0;i<42;i++) {
+    const dat
