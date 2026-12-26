@@ -1,107 +1,346 @@
-/* PINK THEME */
-body {
-    background: #fff0f5 !important;
-    color: #78546b;
-    font-family: 'Kanit', sans-serif;
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>INNONGSA LAND</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-/* SETTINGS MODAL */
+body {
+    font-family: 'Kanit', sans-serif;
+    background: #fff0f6;
+    color: #79566c;
+}
+
+/* BACKGROUND */
+.page {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f8dce9, #fff8fc, #f5e4f5);
+}
+
+header {
+    text-align: center;
+    padding: 65px 20px;
+    background: linear-gradient(135deg, #f3c5dc, #e8d8f4);
+}
+
+header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: #805a7b;
+    letter-spacing: 3px;
+}
+
+header p {
+    letter-spacing: 4px;
+    margin-top: 10px;
+}
+
+/* CALENDAR */
+.calendar-content {
+    padding: 35px;
+    text-align: center;
+}
+
+.calendar-content h2 {
+    color: #b77b9d;
+}
+
+/* OVERLAY */
 .settings-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(90, 55, 75, 0.35);
-    backdrop-filter: blur(6px);
+    background: rgba(80, 50, 75, 0.35);
+    backdrop-filter: blur(7px);
     display: flex;
     justify-content: center;
     align-items: center;
     z-index: 9999;
+    padding: 15px;
 }
 
+/* MODAL */
 .settings-modal {
     background: #fffafd;
-    width: 90%;
+    width: 100%;
     max-width: 620px;
-    padding: 30px;
+    padding: 28px;
     border-radius: 28px;
-    box-shadow: 0 10px 40px rgba(180, 120, 155, 0.2);
+    box-shadow: 0 15px 50px rgba(180, 120, 155, 0.2);
     max-height: 90vh;
     overflow-y: auto;
+    animation: appear .35s ease;
 }
 
-.settings-modal h2 {
-    color: #bd789e;
-    margin-bottom: 20px;
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 
-.settings-modal h3 {
-    margin: 20px 0 12px;
-    color: #91677f;
-}
-
-.settings-options {
+.modal-header {
     display: flex;
-    gap: 12px;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.modal-header h2 {
+    color: #bd789e;
+    font-size: 23px;
+}
+
+.close {
+    border: none;
+    background: none;
+    font-size: 25px;
+    color: #bd789e;
+    cursor: pointer;
+}
+
+.section {
+    margin-bottom: 23px;
+}
+
+.section h3 {
+    font-size: 16px;
+    margin-bottom: 12px;
+    color: #8d647d;
+}
+
+.options {
+    display: flex;
+    gap: 10px;
     flex-wrap: wrap;
 }
 
-.settings-option {
+.option {
     flex: 1;
-    min-width: 100px;
-    padding: 18px 10px;
-    border: 1px solid #f0d4e2;
-    border-radius: 16px;
+    min-width: 95px;
+    padding: 15px 8px;
+    border: 1px solid #f0d5e3;
+    border-radius: 15px;
     background: #fff5fa;
-    text-align: center;
+    color: #89647c;
+    font-family: 'Kanit', sans-serif;
+    font-size: 14px;
     cursor: pointer;
+    transition: .2s;
 }
 
-.settings-option.active {
-    border: 2px solid #d88eb5;
+.option:hover {
+    background: #fce6f0;
+}
+
+.option.active {
+    border: 2px solid #d58bb0;
     background: #fce5f0;
+    color: #a45c85;
 }
 
-.settings-save {
+.save-button {
     width: 100%;
-    padding: 15px;
-    margin-top: 25px;
+    padding: 16px;
     border: none;
     border-radius: 15px;
-    background: linear-gradient(135deg, #e9a9c9, #c77fa9);
+    background: linear-gradient(135deg, #e8a9c9, #c77fa9);
     color: white;
+    font-family: 'Kanit', sans-serif;
     font-size: 17px;
     cursor: pointer;
+    margin-top: 10px;
 }
+
+.save-button:hover {
+    opacity: .9;
+}
+
+/* DARK THEME */
+body.dark {
+    background: #28283b;
+    color: #fff;
+}
+
+body.dark .settings-modal {
+    background: #333348;
+    color: white;
+}
+
+body.dark .section h3 {
+    color: #f5c6df;
+}
+
+@media (max-width: 480px) {
+    .settings-modal {
+        padding: 20px;
+    }
+
+    header h1 {
+        font-size: 34px;
+    }
+
+    .option {
+        min-width: 80px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="page">
+
+<header>
+    <h1>INNONGSA LAND</h1>
+    <p>OUR LITTLE WORLD</p>
+</header>
+
+<div class="calendar-content">
+    <h2>📅 ปฏิทินกิจกรรม</h2>
+</div>
+
+</div>
+
+<!-- SETTINGS POPUP -->
+
 <div class="settings-overlay" id="settingsOverlay">
-    <div class="settings-modal">
 
-        <h2>🌷 ตั้งค่าปฏิทิน</h2>
+<div class="settings-modal">
 
-        <h3>ธีมเว็บไซต์</h3>
-        <div class="settings-options">
-            <div class="settings-option active">☀️ สว่าง</div>
-            <div class="settings-option">🌙 มืด</div>
-            <div class="settings-option">🟦 Pixel Retro</div>
-        </div>
+<div class="modal-header">
+    <h2>🌷 ตั้งค่าปฏิทิน</h2>
+    <button class="close" onclick="closeSettings()">×</button>
+</div>
 
-        <h3>มุมมองปฏิทิน</h3>
-        <div class="settings-options">
-            <div class="settings-option active">📅 เดือน</div>
-            <div class="settings-option">🗓️ สัปดาห์</div>
-            <div class="settings-option">☷ รายการ</div>
-        </div>
-
-        <h3>ดูตารางงานของใคร</h3>
-        <div class="settings-options">
-            <div class="settings-option active">✓ ทั้งหมด</div>
-            <div class="settings-option">🌸 INNONGSA</div>
-            <div class="settings-option">💗 INN </div>
-            <div class="settings-option">💙 ONGSA 2</div>
-        </div>
-
-        <button class="settings-save"
-            onclick="document.getElementById('settingsOverlay').style.display='none'">
-            บันทึกและเริ่มใช้งาน
+<div class="section">
+    <h3>ธีมเว็บไซต์</h3>
+    <div class="options">
+        <button class="option active" onclick="selectOption(this,'theme')">
+            ☀️ สว่าง
         </button>
 
+        <button class="option" onclick="selectOption(this,'theme')">
+            🌙 มืด
+        </button>
+
+        <button class="option" onclick="selectOption(this,'theme')">
+            🟦 Pixel Retro
+        </button>
     </div>
 </div>
+
+<div class="section">
+    <h3>มุมมองปฏิทิน</h3>
+    <div class="options">
+        <button class="option active" onclick="selectOption(this,'view')">
+            📅 เดือน
+        </button>
+
+        <button class="option" onclick="selectOption(this,'view')">
+            🗓️ สัปดาห์
+        </button>
+
+        <button class="option" onclick="selectOption(this,'view')">
+            ☷ รายการ
+        </button>
+    </div>
+</div>
+
+<div class="section">
+    <h3>ดูตารางงานของใคร</h3>
+    <div class="options">
+        <button class="option active" onclick="selectOption(this,'member')">
+            ✓ ทั้งหมด
+        </button>
+
+        <button class="option" onclick="selectOption(this,'member')">
+            🌸 INNONGSA
+        </button>
+
+        <button class="option" onclick="selectOption(this,'member')">
+            💗 INN
+        </button>
+
+        <button class="option" onclick="selectOption(this,'member')">
+            💙 ONGSA 2
+        </button>
+    </div>
+</div>
+
+<div class="section">
+    <h3>เขตเวลา</h3>
+    <div class="options">
+        <button class="option active" onclick="selectOption(this,'timezone')">
+            🕒 ไทยเท่านั้น
+        </button>
+
+        <button class="option" onclick="selectOption(this,'timezone')">
+            📱 เวลาเครื่อง
+        </button>
+    </div>
+</div>
+
+<button class="save-button" onclick="saveSettings()">
+    บันทึกและเริ่มใช้งาน
+</button>
+
+</div>
+</div>
+
+<script>
+
+function selectOption(button, group) {
+    const parent = button.parentElement;
+
+    if (group === 'member') {
+        button.classList.toggle('active');
+        return;
+    }
+
+    parent.querySelectorAll('.option').forEach(item => {
+        item.classList.remove('active');
+    });
+
+    button.classList.add('active');
+}
+
+function closeSettings() {
+    document.getElementById('settingsOverlay').style.display = 'none';
+}
+
+function saveSettings() {
+
+    const theme = document.querySelector(
+        '.section:first-of-type .option.active'
+    );
+
+    const selectedTheme = theme ? theme.textContent : '';
+
+    if (selectedTheme.includes('มืด')) {
+        document.body.classList.add('dark');
+    } else {
+        document.body.classList.remove('dark');
+    }
+
+    closeSettings();
+
+}
+
+</script>
+
+</body>
+</html>
